@@ -1,0 +1,45 @@
+#!/bin/bash
+# Confidential Containers Operator Airgap Scripts
+# ================================================
+# Make all scripts executable
+
+chmod +x airgap-bundle-builder.sh
+chmod +x airgap_manager.py
+
+echo "Scripts made executable:"
+echo "  - airgap-bundle-builder.sh (Bash implementation)"
+echo "  - airgap_manager.py (Python implementation)"
+echo ""
+echo "Configuration file:"
+echo "  - airgap-config.yaml (YAML configuration)"
+echo ""
+echo "Usage Examples:"
+echo ""
+echo "Bash Script:"
+echo "  # Show configuration"
+echo "  ./airgap-bundle-builder.sh config"
+echo ""
+echo "  # Build airgap bundle"
+echo "  export ARTIFACTORY_URL='https://your-artifactory.company.com'"
+echo "  export REGISTRY_HOST='your-artifactory.company.com'"
+echo "  export ARTIFACTORY_USERNAME='your-username'"
+echo "  export ARTIFACTORY_PASSWORD='your-password'"
+echo "  ./airgap-bundle-builder.sh build"
+echo ""
+echo "  # Deploy from bundle"
+echo "  ./airgap-bundle-builder.sh deploy ./confidential-containers-operator-airgap-v0.15.0.tar.gz"
+echo ""
+echo "Python Script:"
+echo "  # Show configuration"
+echo "  python airgap_manager.py config"
+echo ""
+echo "  # Build with config file"
+echo "  python airgap_manager.py build --config-file airgap-config.yaml"
+echo ""
+echo "  # Deploy from bundle"
+echo "  python airgap_manager.py deploy --bundle ./confidential-containers-operator-airgap-v0.15.0.tar.gz"
+echo ""
+echo "  # Validate deployment"
+echo "  python airgap_manager.py validate"
+echo ""
+echo "Remember to update the JFrog Artifactory configuration variables!"

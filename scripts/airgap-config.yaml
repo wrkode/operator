@@ -1,0 +1,41 @@
+# Confidential Containers Operator Airgap Configuration
+# =======================================================
+# This file contains configuration for JFrog Artifactory-based airgap deployments
+
+# Version Configuration
+cc_operator_version: "v0.15.0"
+cc_operator_commit: "8ff867b5a9961894daed36cfd56cc847fda477ca"
+kata_version: "3.19.1"
+
+# JFrog Artifactory Configuration
+# UPDATE THESE VALUES FOR YOUR ENVIRONMENT
+artifactory_url: "https://your-artifactory.company.com"
+artifactory_repo: "confidential-containers"
+artifactory_username: "your-username"
+artifactory_password: "your-password"  # or use artifactory_api_key instead
+artifactory_api_key: ""  # preferred over password
+
+# Registry Configuration (hostname without protocol)
+registry_host: "your-artifactory.company.com"
+registry_namespace: "confidential-containers"
+
+# Build Configuration
+work_dir: "./airgap-build"
+bundle_dir: "./airgap-build/airgap-bundle"
+go_version: "1.23.3"
+alpine_version: "3.18"
+
+# Component Versions
+coco_containerd_version: "1.6.8.2"
+official_containerd_version: "1.7.7"
+vfio_gpu_containerd_version: "1.7.0.0"
+nydus_snapshotter_version: "v0.15.2"
+
+# Kubernetes Configuration
+target_namespace: "confidential-containers-system"
+worker_node_label: "node.kubernetes.io/worker"
+
+# Feature Flags
+enable_peerpods: false
+enable_enclave_cc: false
+deploy_timeout: "600s"
